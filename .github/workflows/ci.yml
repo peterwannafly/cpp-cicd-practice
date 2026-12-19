@@ -1,0 +1,23 @@
+
+name: C++ CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v6
+
+      - name: Compile C++
+        run: g++ main.cpp -o app
+
+      - name: Run test
+        run: ./app
